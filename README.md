@@ -310,6 +310,33 @@ Verifying your contract is important for enabling others to be able to look at y
 
 > 💬 Problems, questions, comments on the stack? Post them to the [🏗 scaffold-eth developers chat](https://t.me/joinchat/F7nCRK3kI93PoCOk)
 
+## Báo cáo tiến độ challenge
+
+Báo cáo này phân biệt phần đã hoàn thành và kiểm thử được trong môi trường local với các bước cần ví, ETH testnet, tài khoản Vercel hoặc thao tác trên trình duyệt. Không có giao dịch Sepolia, xác minh Etherscan hay triển khai Vercel nào được thực hiện trong phiên này.
+
+| Checkpoint | Yêu cầu | Đã thực hiện / trạng thái |
+|---|---|---|
+| 0 — Environment | Cài đặt môi trường và khởi chạy blockchain, contract, frontend local. | Dự án Hardhat/Next.js đã có cấu hình và script cần thiết. Đã chạy `yarn test` trên Windows bằng `yarn.cmd test` do PowerShell chặn script `yarn.ps1`; toàn bộ 3 test contract đều pass. Chưa khởi chạy đồng thời frontend trong trình duyệt. |
+| 1 — Gas & Wallets | Dùng burner wallets local, nhận ETH từ Faucet và tìm hiểu phí gas. | Cấu hình burner wallet chỉ dành cho local (`burnerWalletMode: "localNetworksOnly"`); giao diện Faucet có sẵn. Chưa thao tác thử hai cửa sổ trình duyệt hoặc gửi ETH qua Faucet. |
+| 2 — Minting | Mint NFT, xem metadata/ownership và thử chuyển NFT giữa hai ví. | Contract ERC-721 hỗ trợ mint tuần tự, lưu URI và liệt kê NFT theo chủ sở hữu. Frontend có luồng tải metadata lên IPFS, hiển thị NFT, chuyển NFT và xem sự kiện `Transfer`. Test tự động đã xác nhận mint tăng balance và enumeration hoạt động; chưa xác nhận luồng IPFS/UI thủ công trên trình duyệt. |
+| 3 — Deploy contract | Tạo deployer, nạp Sepolia ETH và deploy contract lên testnet. | Deploy script đã có; test tự động deploy contract thành công trên Hardhat local. Chưa tạo/nạp ví deployer hoặc deploy Sepolia vì cần mật khẩu, test ETH và thao tác ví của người dùng. |
+| 4 — Ship frontend | Chuyển frontend sang Sepolia và triển khai ứng dụng lên Vercel. | Frontend và các trang My NFTs/Transfers đã có. Cấu hình hiện vẫn nhắm tới Hardhat local; chưa chuyển sang Sepolia hoặc triển khai Vercel vì chưa có contract Sepolia và đăng nhập Vercel. |
+| 5 — Contract Verification | Verify contract đã deploy trên Etherscan. | Chưa thể thực hiện trước khi có địa chỉ contract trên Sepolia và API key/quyền truy cập cần thiết. |
+| 6 — Flex | Chia sẻ ứng dụng công khai và gửi NFT cho người khác. | UI chuyển NFT đã được triển khai trong mã nguồn. Chưa có URL public hoặc NFT trên testnet để thực hiện/chứng minh bước này. |
+
+### Các checkpoint trong AI-guided mode
+
+| Checkpoint | Yêu cầu | Đã thực hiện / trạng thái |
+|---|---|---|
+| ERC-721 & Imports | Import ERC721, Enumerable, URIStorage, Ownable và kế thừa các contract. | Đã có đầy đủ imports và inheritance trong `YourCollectible.sol`. |
+| Token State & Constructor | Thêm bộ đếm token, constructor và base URI IPFS. | Đã có `tokenIdCounter`, tên/symbol `YourCollectible`/`YCB`, khởi tạo Ownable và base URI IPFS. |
+| Minting NFTs | Tạo token ID tuần tự, mint an toàn, lưu URI metadata. | `mintItem` dùng `_safeMint`, `_setTokenURI` và trả token ID mới; test mint pass. |
+| Inheritance & Overrides | Giải quyết các hàm trùng giữa các lớp ERC-721. | Đã cài đặt các override `_update`, `_increaseBalance`, `tokenURI`, `supportsInterface`; contract compile và deploy trong test thành công. |
+| Gas & Wallets | Thử burner wallet, gas và Faucet local. | Cấu hình và giao diện hỗ trợ local đã có; các thao tác ví/Faucet cần kiểm tra thủ công. |
+| Minting & Exploring NFTs | Thử mint/chuyển NFT và kiểm tra `ownerOf`, `balanceOf`, `tokenURI`. | Contract, trang mint/holdings/transfers và Debug Contracts hỗ trợ các thao tác này. Test xác nhận mint và holdings enumeration; chưa thực hiện thử nghiệm UI thủ công. |
+
+**Kết quả kiểm thử:** `yarn test` — 3 passing. Phần cần làm tiếp để hoàn tất triển khai công khai là deploy Sepolia, đổi cấu hình frontend sang Sepolia, publish Vercel, verify contract và thực hiện transfer trên ứng dụng public.
+
 ## Documentation
 
 Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
